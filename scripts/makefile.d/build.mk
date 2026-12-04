@@ -6,7 +6,7 @@ GO_SOURCES = $(shell find . -name "vendor"  -prune -o \
 # dev build (default, serves source files directly)
 # no tag means //go:build !prod is used automatically
 .PHONY: build
-build: build/$(APP_NAME) ## Build web app (dev mode)
+build: build/$(APP_NAME) ## Build app (dev mode)
 
 .PHONY: test
 test: fmt vet | runtime/tools/go ## Run test
@@ -28,7 +28,7 @@ build/$(APP_NAME): $(GO_SOURCES) $(MAKEFILE_LIST) | fmt vet test runtime/tools/g
 # prod build (for deployment, minified + embedded)
 # -tags prod enables //go:build prod files
 .PHONY: prod
-prod: build/$(APP_NAME)-$(VERSION) ## Build web app (prod mode, minified + embedded)
+prod: build/$(APP_NAME)-$(VERSION) ## Build app (prod mode)
 
 build/$(APP_NAME)-$(VERSION): $(GO_SOURCES) $(MAKEFILE_LIST) | fmt vet gen test runtime/tools/go
 	@mkdir -p build
